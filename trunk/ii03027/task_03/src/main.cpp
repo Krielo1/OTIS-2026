@@ -3,69 +3,113 @@
 #include <iomanip>
 #include <memory>
 #include <vector>
+#include <cmath>
 #include "pid.h"
 #include "plant.h"
 
 int main() {
-    double T0 = 0.1; 
-    double setpoint = 10.0; 
-    
-    double Kp = 1.5, Ki = 0.5, Kd = 0.1;
-    double u_min = 0.0, u_max = 100.0;
-    
-    PID pid(Kp, Ki, Kd, T0, u_min, u_max);
-    
+    int model_choice;
+    std::cout << "Выберите объект управления:\n";
+    std::cout << "1 - Линейная модель 1.3\n";
+    std::cout << "2 - Нелинейная модель 2.10\n";
+    std::cout << "3 - Дифференциальное уравнение 3.2\n";
+    std::cout << "Ваш выбор: ";
+    std::cin >> model_choice;
+    std::cout << model_choice << "\n"; // Вывод введенного значения
+
     std::unique_ptr<Plant> plant;
-    int model_choice = 1; 
-    
     if (model_choice == 1) plant = std::make_unique<Model1_3>();
     else if (model_choice == 2) plant = std::make_unique<Model2_10>();
     else plant = std::make_unique<Model3_2>();
 
+    double Kp, Ki, Kd, T0, u_min, u_max;
+    std::cout << "\nВведите параметры ПИД (Kp Ki Kd T0 u_min u_max):\n";
+    std::cin >> Kp >> Ki >> Kd >> T0 >> u_min >> u_max;
+    std::cout << Kp << " " << Ki << " " << Kd << " " << T0 << " " << u_min << " " << u_max << "\n"; // Вывод
+
+    PID pid(Kp, Ki, Kd, T0, u_min, u_max);
+
+    double setpoint;
+    std::cout << "\nВведите задающее воздействие w(t): ";
+    std::cin >> setpoint;
+    std::cout << setpoint << "\n"; // Вывод
+
     int mode;
-    std::cout << "Выберите режим (1 - Режим А [N шагов], 2 - Режим Б [до ошибки eps]): ";
+    std::cout << "\nВыберите режим (1 - Режим А, 2 - Режим Б): ";
     std::cin >> mode;
+    std::cout << mode << "\n"; // Вывод
+
+    int N = 0;
+    double eps = 0.0;
+
+    if (mode == 1) {
+        std::cout << "Введите количество шагов N: ";
+        std::cin >> N;
+        std::cout << N << "\n"; // Вывод
+    } else {
+        std::cout << "Введите допустимую ошибку eps: ";
+        std::cin >> eps;
+        std::cout << eps << "\n"; // Вывод
+    }
 
     std::ofstream out("simulation_results.csv");
-    out << "Time,Setpoint,Output,Control\n";
+    out << "Time,Setpoint,Output,Control,Error\n";
 
     double y = 0.0;
     double u = 0.0;
-    
+    int k = 0;
+
+    // Заголовок таблицы
+    std::cout << "\n" << std::string(65, '-') << "\n";
+    std::cout << std::setw(10) << "t" << std::setw(10) << "w" << std::setw(10) << "e(t)"
+              << std::setw(10) << "u(t)" << std::setw(10) << "y(t)" << "\n";
+    std::cout << std::string(65, '-') << "\n";
+
     if (mode == 1) {
-        int N;
-        std::cout << "Введите количество шагов N: ";
-        std::cin >> N;
-        
-        for (int k = 0; k <= N; ++k) {
+        for (k = 0; k <= N; ++k) {
             double t = k * T0;
-            out << t << "," << setpoint << "," << y << "," << u << "\n";
+            double e = setpoint - y;
+
+            std::cout << std::fixed << std::setprecision(4)
+                      << std::setw(10) << t << std::setw(10) << setpoint 
+                      << std::setw(10) << e << std::setw(10) << u 
+                      << std::setw(10) << y << "\n";
+
+            out << t << "," << setpoint << "," << y << "," << u << "," << e << "\n";
+
             u = pid.compute(setpoint, y);
             y = plant->update(u, T0);
         }
-    } else {
-        double eps;
-        std::cout << "Введите допустимую ошибку eps: ";
-        std::cin >> eps;
-        
-        int k = 0;
-        int max_steps = 10000; 
-        while (k < max_steps) {
+    } else if (mode == 2) {
+        int max_steps = 10000;
+        bool reached = false;
+
+        for (k = 0; k < max_steps; ++k) {
             double t = k * T0;
-            out << t << "," << setpoint << "," << y << "," << u << "\n";
-            
-            if (std::abs(setpoint - y) < eps && k > 10) { 
-                std::cout << "Установившийся режим достигнут на шаге " << k << "\n";
+            double e = setpoint - y;
+
+            std::cout << std::fixed << std::setprecision(4)
+                      << std::setw(10) << t << std::setw(10) << setpoint 
+                      << std::setw(10) << e << std::setw(10) << u 
+                      << std::setw(10) << y << "\n";
+
+            out << t << "," << setpoint << "," << y << "," << u << "," << e << "\n";
+
+            if (std::abs(e) < eps && k > 5) {
+                std::cout << "\nУстановившийся режим достигнут на шаге " << k << " (|e| < eps).\n";
+                reached = true;
                 break;
             }
-            
+
             u = pid.compute(setpoint, y);
             y = plant->update(u, T0);
-            k++;
         }
+        
+        if (!reached) std::cout << "\nУстановившийся режим не достигнут.\n";
     }
-    
+
     out.close();
-    std::cout << "Симуляция завершена. Данные сохранены в simulation_results.csv\n";
+    std::cout << std::string(65, '-') << "\n";
+    std::cout << "Данные сохранены в файл simulation_results.csv\n";
     return 0;
 }
