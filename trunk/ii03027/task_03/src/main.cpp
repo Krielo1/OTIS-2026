@@ -15,29 +15,37 @@ int main() {
     std::cout << "3 - Дифференциальное уравнение 3.2\n";
     std::cout << "Ваш выбор: ";
     std::cin >> model_choice;
-    std::cout << model_choice << "\n"; // Вывод введенного значения
 
     std::unique_ptr<Plant> plant;
     if (model_choice == 1) plant = std::make_unique<Model1_3>();
     else if (model_choice == 2) plant = std::make_unique<Model2_10>();
     else plant = std::make_unique<Model3_2>();
 
+    // ПОШАГОВЫЙ ВВОД ПАРАМЕТРОВ ПИД
     double Kp, Ki, Kd, T0, u_min, u_max;
-    std::cout << "\nВведите параметры ПИД (Kp Ki Kd T0 u_min u_max):\n";
-    std::cin >> Kp >> Ki >> Kd >> T0 >> u_min >> u_max;
-    std::cout << Kp << " " << Ki << " " << Kd << " " << T0 << " " << u_min << " " << u_max << "\n"; // Вывод
+    std::cout << "\n--- Настройка ПИД-регулятора ---\n";
+    std::cout << "Введите Kp: ";
+    std::cin >> Kp;
+    std::cout << "Введите Ki: ";
+    std::cin >> Ki;
+    std::cout << "Введите Kd: ";
+    std::cin >> Kd;
+    std::cout << "Введите шаг квантования T0: ";
+    std::cin >> T0;
+    std::cout << "Введите минимальное управление u_min: ";
+    std::cin >> u_min;
+    std::cout << "Введите максимальное управление u_max: ";
+    std::cin >> u_max;
 
     PID pid(Kp, Ki, Kd, T0, u_min, u_max);
 
     double setpoint;
     std::cout << "\nВведите задающее воздействие w(t): ";
     std::cin >> setpoint;
-    std::cout << setpoint << "\n"; // Вывод
 
     int mode;
     std::cout << "\nВыберите режим (1 - Режим А, 2 - Режим Б): ";
     std::cin >> mode;
-    std::cout << mode << "\n"; // Вывод
 
     int N = 0;
     double eps = 0.0;
@@ -45,11 +53,9 @@ int main() {
     if (mode == 1) {
         std::cout << "Введите количество шагов N: ";
         std::cin >> N;
-        std::cout << N << "\n"; // Вывод
     } else {
         std::cout << "Введите допустимую ошибку eps: ";
         std::cin >> eps;
-        std::cout << eps << "\n"; // Вывод
     }
 
     std::ofstream out("simulation_results.csv");
@@ -59,7 +65,7 @@ int main() {
     double u = 0.0;
     int k = 0;
 
-    // Заголовок таблицы
+    // Вывод заголовка таблицы
     std::cout << "\n" << std::string(65, '-') << "\n";
     std::cout << std::setw(10) << "t" << std::setw(10) << "w" << std::setw(10) << "e(t)"
               << std::setw(10) << "u(t)" << std::setw(10) << "y(t)" << "\n";
