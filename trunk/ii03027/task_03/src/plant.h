@@ -21,8 +21,11 @@ public:
  */
 class Model1_3 : public Plant {
 private:
-    double a1 = 0.8, a2 = 0.1, b = 0.5; 
-    double y_t = 0.0, y_t_minus_1 = 0.0;
+    double a1 = 0.8;
+    double a2 = 0.1;
+    double b = 0.5; 
+    double y_t = 0.0;
+    double y_t_minus_1 = 0.0;
 public:
     double update(double u, double dt) override;
 };
@@ -32,7 +35,8 @@ public:
  */
 class Model2_10 : public Plant {
 private:
-    double a = 1.0, b = 0.1;
+    double a = 1.0;
+    double b = 0.1;
     double y_t = 0.0;
 public:
     double update(double u, double dt) override;

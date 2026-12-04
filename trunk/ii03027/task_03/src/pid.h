@@ -5,9 +5,12 @@
  */
 class PID {
 private:
-    double Kp, Ki, Kd;
+    double Kp;
+    double Ki;
+    double Kd;
     double T0; 
-    double u_min, u_max; 
+    double u_min; 
+    double u_max; 
     
     double e_prev1 = 0.0;
     double e_prev2 = 0.0;
