@@ -1,0 +1,56 @@
+\doxysection{PID Class Reference}
+\hypertarget{class_p_i_d}{}\label{class_p_i_d}\index{PID@{PID}}
+
+
+Класс дискретного ПИД-\/регулятора с защитой от интегрального насыщения (Anti-\/windup).  
+
+
+
+
+{\ttfamily \+\#include $<$pid.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_p_i_d_a54744c1f9f131f33dc24de4e45144854}\label{class_p_i_d_a54744c1f9f131f33dc24de4e45144854} 
+{\bfseries PID} (double kp, double ki, double kd, double t0, double min\+\_\+u, double max\+\_\+u)
+\item 
+double \doxymbox{\hyperlink{class_p_i_d_ae7257740f1a79d6120eb684a913a3796}{compute}} (double setpoint, double current\+\_\+value)
+\begin{DoxyCompactList}\small\item\em Вычисление нового управляющего воздействия. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_i_d_af9677e76cb1beffbcf3f54cbc627c530}\label{class_p_i_d_af9677e76cb1beffbcf3f54cbc627c530} 
+void {\bfseries reset} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Класс дискретного ПИД-\/регулятора с защитой от интегрального насыщения (Anti-\/windup). 
+
+\label{class_p_i_d_doc-func-members}
+\Hypertarget{class_p_i_d_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_p_i_d_ae7257740f1a79d6120eb684a913a3796}\index{PID@{PID}!compute@{compute}}
+\index{compute@{compute}!PID@{PID}}
+\doxysubsubsection{\texorpdfstring{compute()}{compute()}}
+{\footnotesize\ttfamily \label{class_p_i_d_ae7257740f1a79d6120eb684a913a3796} 
+double PID::\+compute (\begin{DoxyParamCaption}\item[{double}]{setpoint}{, }\item[{double}]{current\+\_\+value}{}\end{DoxyParamCaption})}
+
+
+
+Вычисление нового управляющего воздействия. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em setpoint} & Желаемое значение (w(t)). \\
+\hline
+{\em current\+\_\+value} & Текущее значение (y(t)). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Управляющее воздействие u(t). 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+src/pid.\+h\item 
+src/pid.\+cpp\end{DoxyCompactItemize}

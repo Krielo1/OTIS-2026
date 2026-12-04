@@ -1,0 +1,60 @@
+\doxysection{Model1\+\_\+3 Class Reference}
+\hypertarget{class_model1__3}{}\label{class_model1__3}\index{Model1\_3@{Model1\_3}}
+
+
+Линейная модель 1.\+3: y(t+1) = a1\texorpdfstring{$\ast$}{*}y(t) + a2\texorpdfstring{$\ast$}{*}y(t-\/1) + b\texorpdfstring{$\ast$}{*}u(t).  
+
+
+
+
+{\ttfamily \+\#include $<$plant.\+h$>$}
+
+Inheritance diagram for Model1\+\_\+3:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_model1__3}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{class_model1__3_a05f936aefa93246410d150e377ac0a06}{update}} (double u, double dt) override
+\begin{DoxyCompactList}\small\item\em Шаг симуляции объекта. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Линейная модель 1.\+3: y(t+1) = a1\texorpdfstring{$\ast$}{*}y(t) + a2\texorpdfstring{$\ast$}{*}y(t-\/1) + b\texorpdfstring{$\ast$}{*}u(t). 
+
+\label{class_model1__3_doc-func-members}
+\Hypertarget{class_model1__3_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_model1__3_a05f936aefa93246410d150e377ac0a06}\index{Model1\_3@{Model1\_3}!update@{update}}
+\index{update@{update}!Model1\_3@{Model1\_3}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{class_model1__3_a05f936aefa93246410d150e377ac0a06} 
+double Model1\+\_\+3::\+update (\begin{DoxyParamCaption}\item[{double}]{u}{, }\item[{double}]{dt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Шаг симуляции объекта. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em u} & Управляющее воздействие. \\
+\hline
+{\em dt} & Шаг квантования по времени. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Новое значение выходной переменной. 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{class_plant_acdc33b85371444dbcbe8245d8432473f}{Plant}}.
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+src/plant.\+h\item 
+src/plant.\+cpp\end{DoxyCompactItemize}

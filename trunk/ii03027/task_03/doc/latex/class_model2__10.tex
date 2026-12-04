@@ -1,0 +1,60 @@
+\doxysection{Model2\+\_\+10 Class Reference}
+\hypertarget{class_model2__10}{}\label{class_model2__10}\index{Model2\_10@{Model2\_10}}
+
+
+Нелинейная модель 2.\+10: y(t+1) = a\texorpdfstring{$\ast$}{*}tanh(y(t)) + b\texorpdfstring{$\ast$}{*}u(t)\texorpdfstring{$^\wedge$}{\string^}3.  
+
+
+
+
+{\ttfamily \+\#include $<$plant.\+h$>$}
+
+Inheritance diagram for Model2\+\_\+10:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_model2__10}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{class_model2__10_a0284a941e9c08731b045005c8d8817e5}{update}} (double u, double dt) override
+\begin{DoxyCompactList}\small\item\em Шаг симуляции объекта. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Нелинейная модель 2.\+10: y(t+1) = a\texorpdfstring{$\ast$}{*}tanh(y(t)) + b\texorpdfstring{$\ast$}{*}u(t)\texorpdfstring{$^\wedge$}{\string^}3. 
+
+\label{class_model2__10_doc-func-members}
+\Hypertarget{class_model2__10_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_model2__10_a0284a941e9c08731b045005c8d8817e5}\index{Model2\_10@{Model2\_10}!update@{update}}
+\index{update@{update}!Model2\_10@{Model2\_10}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{class_model2__10_a0284a941e9c08731b045005c8d8817e5} 
+double Model2\+\_\+10::\+update (\begin{DoxyParamCaption}\item[{double}]{u}{, }\item[{double}]{dt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Шаг симуляции объекта. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em u} & Управляющее воздействие. \\
+\hline
+{\em dt} & Шаг квантования по времени. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Новое значение выходной переменной. 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{class_plant_acdc33b85371444dbcbe8245d8432473f}{Plant}}.
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+src/plant.\+h\item 
+src/plant.\+cpp\end{DoxyCompactItemize}
