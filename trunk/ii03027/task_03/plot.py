@@ -20,7 +20,7 @@ def plot_results():
         os.makedirs(save_dir)
         print(f"Создана папка для сохранения: {save_dir}")
 
-    fig, ax1 = plt.subplots(figsize=(10, 6))
+    _, ax1 = plt.subplots(figsize=(10, 6))
     
     line1 = ax1.plot(df['Time'], df['Setpoint'], 'k--', label='Уставка w(t)')
     line2 = ax1.plot(df['Time'], df['Output'], 'b-', label='Выходная переменная y(t)')
@@ -34,7 +34,7 @@ def plot_results():
     ax2.set_ylabel('Управляющее воздействие')
 
     lines = line1 + line2 + line3
-    labels = [l.get_label() for l in lines]
+    labels = [line.get_label() for line in lines]
     ax1.legend(lines, labels, loc='best')
 
     plt.title('Переходный процесс САУ с ПИД-регулятором')
